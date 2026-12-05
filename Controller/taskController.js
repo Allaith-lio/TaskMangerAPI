@@ -9,3 +9,11 @@ exports.getAllTasks = async (req, res) => {
     },
   });
 };
+
+exports.addTask = async (req, res) => {
+  const { name, value } = req.body;
+  await Task.create({ name, value });
+  res.status(201).json({
+    message: "success",
+  });
+};

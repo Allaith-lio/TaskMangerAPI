@@ -3,11 +3,11 @@ const mongoose = require("mongoose");
 const TaskSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: [true, "Please enter a name of the tour"],
+    required: [true, "Please enter a name of the Task"],
   },
   value: {
     type: String,
-    required: [true, "Please enter a Value of the tour"],
+    required: [true, "Please enter a Value of the Task"],
   },
 });
 
