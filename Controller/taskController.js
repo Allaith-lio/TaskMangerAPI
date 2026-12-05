@@ -4,6 +4,7 @@ exports.getAllTasks = catchAsync(async (req, res) => {
   const tasks = await Task.find();
   res.status(200).json({
     message: "Success",
+    results: tasks.length,
     data: {
       data: tasks,
     },
@@ -37,7 +38,7 @@ exports.getTask = catchAsync(async (req, res) => {
   });
 });
 
-exports.UpdateTask = catchAsync(async (req, res) => {
+exports.updateTask = catchAsync(async (req, res) => {
   const { id } = req.params;
   const { name, value } = req.body;
   if (!name || !value || !id) {
@@ -45,13 +46,29 @@ exports.UpdateTask = catchAsync(async (req, res) => {
       message: "please enter a new name and a new value for the Task!",
     });
   }
-  await Task.findByIdAndUpdate(
+  const updatedTask = await Task.findByIdAndUpdate(
     id,
-    { name, value },
     { name, value },
     { new: true, runValidators: true },
   );
+
+  if (!updatedTask) {
+    return res.status(404).json({ message: "Task not found" });
+  }
   res.status(200).json({
     message: "success",
+  });
+});
+
+exports.deleteTask = catchAsync(async (req, res) => {
+  const { id } = req.params;
+  const deletedTask = await Task.findByIdAndDelete(id);
+  if (!id || !deletedTask) {
+    return res.status(404).json({
+      message: "please provide us an id",
+    });
+  }
+  res.status(200).json({
+    message: "Deleted!",
   });
 });

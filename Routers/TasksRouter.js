@@ -5,5 +5,6 @@ router.route("/").get(TaskController.getAllTasks).post(TaskController.addTask);
 router
   .route("/:id")
   .get(TaskController.getTask)
-  .patch(TaskController.UpdateTask);
+  .patch(TaskController.updateTask)
+  .delete(TaskController.deleteTask);
 module.exports = router;

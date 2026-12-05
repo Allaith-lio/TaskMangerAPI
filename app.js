@@ -6,6 +6,18 @@ const PORT = process.env.PORT || 8000;
 const TaskRouter = require("./Routers/TasksRouter");
 app.use(express.json());
 
+app.use((req, res, next) => {
+  const startedAt = Date.now();
+
+  res.on("finish", () => {
+    console.log(
+      `${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - startedAt}ms`,
+    );
+  });
+
+  next();
+});
+
 app.get("/", (req, res) => {
   res.send("Hi from the server");
 });
